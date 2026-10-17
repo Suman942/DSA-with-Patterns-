@@ -1,0 +1,30 @@
+/**
+ * You can edit, run, and share this code.
+ * play.kotlinlang.org
+ */
+fun main() {
+ 	val value = intArrayOf(20,30,50,60,100)
+    val weight = intArrayOf(2,3,4,5,9)
+  	val k = 10
+    val n = value.size
+    val result = knapsack(value,weight,k,n)
+    println(result)
+}
+
+fun knapsack(value:IntArray,weight:IntArray,k:Int,n:Int):Int{
+    if(k == 0 || n == 0){
+        return 0
+    }
+    
+    if(weight[n-1] <= k){
+        // include
+       val include = value[n-1] + knapsack(value,weight,k - weight[n-1], n-1)
+       // exclude
+       val exclude = knapsack(value,weight,k,n-1)
+       
+      return maxOf(include,exclude)
+    }else{
+       return knapsack(value,weight,k,n-1)
+    }
+    
+}
