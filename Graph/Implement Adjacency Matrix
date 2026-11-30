@@ -1,0 +1,61 @@
+An Adjacency Matrix is a 2D array used to represent connections between vertices in a graph.
+
+
+/**
+ * You can edit, run, and share this code.
+ * play.kotlinlang.org
+ */
+fun main() {
+	/*
+	 * Implement Adjacency Matrix (Grapth)
+	 * 
+	 * 
+	 * 			A	B	C	D
+			A	0	1	1	0
+            B	1	0	0	1
+            C	1	0	0	1
+            D	0	1	1	0
+
+            Let's understand how we constructed it.
+
+            Row A:
+            - A → A = 0 (no self-connection)
+            - A → B = 1 (connected)
+            - A → C = 1 (connected)
+            - A → D = 0 (not connected)
+            - and so on
+	 */
+    	
+    val vertices = 4 // A, B, C, D
+    	
+    // 2d matrix
+    val graph = Array(vertices){
+        IntArray(vertices)
+    }
+    
+	// A-B
+    graph[0][1] = 1
+    graph[1][0] = 1
+    
+    // A-C
+    graph[0][2] = 1
+    graph[2][0] = 1
+    
+    // B-D
+    graph[1][3] = 1
+    graph[3][1] = 1
+    
+    // C-D
+    graph[2][3] = 1
+    graph[3][2] = 1
+    
+    // print matrix
+    for (i in 0 until graph.size){
+        for (j in 0 until graph[i].size){
+              print(graph[i][j])
+        	print(" ")
+        }
+        
+        println()
+    }
+}
