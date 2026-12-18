@@ -1,0 +1,43 @@
+/**
+ * You can edit, run, and share this code.
+ * play.kotlinlang.org
+ */
+fun main() {
+	/*
+	 * Undirected weighted Graph
+	 	0 -> 1 = 5
+        0 -> 2 = 3
+        1 -> 0 = 5
+        1 -> 3 = 7
+        2 -> 0 = 3
+        2 -> 3 = 4
+        3 -> 1 = 7
+        3 -> 2 = 4
+	 */ 
+    
+    val vertices = 4
+    val graph = Array(vertices){
+        IntArray(vertices)
+    }
+    
+    addGraph(0,1,5,graph)
+    addGraph(0,2,3,graph)
+    addGraph(1,3,7,graph)
+    addGraph(2,3,4,graph)
+    // print
+    printGraph(graph)
+}
+
+fun addGraph(u:Int,v:Int,w:Int,graph:Array<IntArray>){
+    graph[u][v] = w
+    graph[v][u] = w
+}
+
+fun printGraph(graph:Array<IntArray>){
+    for (i in graph.indices){
+        for (j in 0 until graph[i].size){
+            print("${graph[i][j]} ")
+        }
+        println()
+    }
+}
