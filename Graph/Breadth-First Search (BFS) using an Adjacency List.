@@ -1,0 +1,45 @@
+/**
+ * You can edit, run, and share this code.
+ * play.kotlinlang.org
+ */
+fun main() {
+// given graph
+	val graph = arrayOf(
+        mutableListOf(1,2),
+        mutableListOf(0,2),
+        mutableListOf(0,1)
+    )
+    
+    bfs(graph,0)
+}
+
+fun bfs(graph:Array<MutableList<Int>>,startVertex:Int){
+    // intialization
+    val queue = ArrayDeque<Int>()
+    val visited = BooleanArray(graph.size)
+    val processed = mutableListOf<Int>()
+    // enqueue of starting vertex
+    queue.addLast(startVertex)
+    // mark starting vertex visited
+    visited[startVertex] = true	
+    
+    while(queue.isNotEmpty()){
+        // dequeue front vertex of the queue
+        val currentVertex = queue.removeFirst()
+        val neighbors = graph[currentVertex]
+        // check whether visited
+        for(neighbour in neighbors){
+        	if(!visited[neighbour]){
+            	// enqueue neighbours
+            	queue.addLast(neighbour)
+            	// mark visited
+				visited[neighbour] = true    
+        	}
+        }    
+        
+        processed.add(currentVertex)
+    
+    }
+    
+    println(processed)
+}
