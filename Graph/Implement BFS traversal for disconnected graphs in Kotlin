@@ -1,0 +1,51 @@
+fun main() {
+	val graph = arrayOf(
+        mutableListOf(1, 2),  // Vertex 0
+        mutableListOf(0, 2),  // Vertex 1
+        mutableListOf(0, 1),  // Vertex 2
+        mutableListOf(4),     // Vertex 3
+        mutableListOf(3, 5),  // Vertex 4
+        mutableListOf(4),     // Vertex 5
+        mutableListOf<Int>()  // Vertex 6
+    )      
+	val visited = BooleanArray(graph.size)
+    val processed = mutableListOf<Int>()
+    
+    // check which vertex is not yet discovered
+    for (i in visited.indices){
+        if(!visited[i]){
+            bfs(graph,visited,i,processed)
+        }
+    }
+	// result
+    print(processed)
+}
+
+// bfs to discover un-connected graph component
+fun bfs(graph:Array<MutableList<Int>>,visited:BooleanArray,startingVertex:Int,processed:MutableList<Int>){
+    // initialise
+    val queue = ArrayDeque<Int>()
+    // add starting vertex to queue
+    queue.addLast(startingVertex)
+    visited[startingVertex] = true
+    
+    while(queue.isNotEmpty()){
+        // remove from queue
+        val vertex = queue.removeFirst()
+        val neighbours = graph[vertex]
+        
+        for(neighbour in neighbours){
+            if(!visited[neighbour]){
+                // add to queue
+                queue.addLast(neighbour)
+                visited[neighbour] = true
+            }
+            
+        }
+        // store the result
+            processed.add(vertex)
+
+    }
+    
+ 
+}
